@@ -1,0 +1,64 @@
+# ===================================================================================================
+#                                WIKI HƯỚNG DẪN CẤU HÌNH ROYMINEZONE
+# ===================================================================================================
+# * default-block: Khối mặc định nạp đầy vùng chọn khi khởi tạo (Phải đúng định dạng chuẩn Minecraft).
+# * auto-save-interval-seconds: Thời gian tự động ghi dữ liệu RAM xuống file zone.yml (Đơn vị: giây).
+# * wand: Công cụ chọn tọa độ Pos1/Pos2 cho các Admin quản trị viên.
+# * notification: Hệ thống thông báo thời gian đếm ngược khi Zone sắp sửa tái tạo (Reset).
+#   - Hỗ trợ bật/tắt đồng thời 3 loại hiển thị: ACTION_BAR, BOSS_BAR, TITLE.
+# * default-hologram & default-material-hologram: Cấu trúc thực thể hiển thị 3D nguyên bản (Display Entity).
+#   - text-shadow: Bật/Tắt hiệu ứng đổ bóng đen phía sau phông chữ hiển thị (true/false).
+#   - yaw / pitch: Góc xoay hướng nhìn mặc định của khối hoặc văn bản (0.0 đến 360.0).
+# ===================================================================================================
+
+default-block: "MINECRAFT:STONE"
+auto-save-interval-seconds: 300
+
+wand:
+  material: "MINECRAFT:WOODEN_AXE"
+  name: "&#4E729E&lRoyMineZone Wand"
+  lore:
+    - "&7- Click Trái vào block: Chọn Pos1"
+    - "&7- Click Phải vào block: Chọn Pos2"
+
+notification:
+  action-bar:
+    enabled: true
+    message: "&#FFFF55[Cảnh Báo] Zone %displayname% chuẩn bị reset sau %reset_time% giây!"
+  boss-bar:
+    enabled: true
+    message: "&#FF5555Khu vực %displayname% sẽ reset sau: %reset_time%s"
+    color: "RED" # Các màu hợp lệ: GREEN, BLUE, PINK, PURPLE, WHITE, YELLOW, RED
+    style: "SOLID" # CÁC STYLE CHUẨN BUKKIT: SOLID, SEGMENTED_6, SEGMENTED_10, SEGMENTED_12, SEGMENTED_20
+  title:
+    enabled: true
+    main-title: "&#FF5555&lCẢNH BÁO"
+    sub-title: "&e%displayname% sẽ reset sau %reset_time% giây."
+    fade-in: 10
+    stay: 40
+    fade-out: 10
+
+default-hologram:
+  text:
+    - "&#FF5555&l[MINE ZONE] &f%displayname%"
+    - "&7Trạng thái: &aĐang hoạt động"
+    - "&7Thời gian reset: &e%reset_time% giây"
+    - "&7Phần trăm còn lại: &b%percent%%"
+  text-shadow: true
+  visibility-distance: 32.0
+  scale: 1.2
+  text-alignment: "CENTER"
+  background: "ALPHA_ZERO"
+  billboard: "CENTER" # CENTER, HORIZONTAL, VERTICAL, FIXED
+  yaw: 0.0
+  pitch: 0.0
+  offset: 3.5
+
+default-material-hologram:
+  material: "MINECRAFT:DIAMOND_ORE"
+  scale: 0.8
+  visibility-distance: 16.0
+  billboard: "CENTER"
+  yaw: 0.0
+  pitch: 0.0
+  offset: 4.5

@@ -1,0 +1,279 @@
+# ===================================================================================================
+#                               WIKI HƯỚNG DẪN CẤU HÌNH GIAO DIỆN MENU GUI
+#                                    (Plugin: RoyMineZone - Tác giả: OreNai)
+# ===================================================================================================
+# 1. QUY TẮC KÍCH THƯỚC (SIZE):
+#    - Tất cả các menu bắt buộc phải thiết lập 'size: 54' (tương đương 6 dòng x 9 ô).
+#    - Thứ tự các ô (slot) được tính từ 0 (ô đầu tiên bên trái dòng 1) đến 53 (ô cuối cùng bên phải dòng 6).
+# 2. ĐỊNH DẠNG VẬT LIỆU (MATERIAL):
+#    - Tên vật phẩm phải viết hoa và theo chuẩn Minecraft mới (Ví dụ: "MINECRAFT:DIAMOND_PICKAXE").
+# 3. MÃ MÀU & HEX COLOR:
+#    - Hỗ trợ mã màu Legacy truyền thống (Ví dụ: &a, &c, &e, &7...)
+#    - Hỗ trợ định dạng mã màu mã hóa dạng HEX cao cấp để phối màu RGB (Ví dụ: &#4E729E, &#FF5555)
+# 4. DANH SÁCH BIẾN ĐỘNG HỖ TRỢ (PLACEHOLDERS):
+#    - %id%: Mã định danh duy nhất của Zone (Ví dụ: vip_gold)
+#    - %displayname%: Tên hiển thị có màu của Zone
+#    - %world%: Thế giới chứa vùng khai thác
+#    - %pos1% / %pos2%: Tọa độ ba trục X,Y,Z của góc 1 và góc 2
+#    - %reset_time_status%: Trạng thái bộ đếm giây (Bật/Tắt kèm số giây)
+#    - %reset_percent_status%: Trạng thái phần trăm (Bật/Tắt kèm mức kích hoạt)
+# ===================================================================================================
+
+# ---------------------------------------------------------------------------------------------------
+# MENU 1: DANH SÁCH TẤT CẢ CÁC MỎ KHAI THÁC ĐANG HOẠT ĐỘNG (/rmz list)
+# ---------------------------------------------------------------------------------------------------
+zone-list:
+  title: "&#4E729E&lDanh Sách Khu Vực Khai Thác"
+  size: 54
+  border-material: "MINECRAFT:GRAY_STAINED_GLASS_PANE"
+  zone-item:
+    material: "MINECRAFT:IRON_ORE"
+    name: "&e&lZone: %displayname% &7(%id%)"
+    lore:
+      - "&8&m---------------------------------------"
+      - " &7• Thế giới: &f%world%"
+      - " &7• Tọa độ góc 1: &b%pos1%"
+      - " &7• Tọa độ góc 2: &b%pos2%"
+      - " &7• Reset thời gian: &f%reset_time%s"
+      - " &7• Reset phần trăm: &f%percent%%"
+      - "&8&m---------------------------------------"
+      - " &b⚡ Chuột Trái: &fMở menu edit"
+      - " &d⚡ Chuột Phải: &fDịch chuyển tức thời đến trung tâm"
+      - "&8&m---------------------------------------"
+
+# ---------------------------------------------------------------------------------------------------
+# MENU 2: MENU ĐIỀU KHIỂN CHÍNH - CHỈNH SỬA CHI TIẾT ZONE (/rmz edit <id>)
+# ---------------------------------------------------------------------------------------------------
+zone-edit:
+  title: "&#4E729E&lBảng Cấu Hình: %displayname%"
+  size: 54
+  return-item:
+    slot: 49
+    material: "MINECRAFT:BARRIER"
+    name: "&#FF5555&l⬅ QUAY LẠI DANH SÁCH MỎ"
+    lore:
+      - "&7Nhấp chuột để lùi về giao diện"
+      - "&7quản lý danh sách tổng."
+  items:
+    displayname:
+      slot: 19
+      material: "MINECRAFT:NAME_TAG"
+      name: "&#FFFF55&lThay Đổi Tên Hiển Thị"
+      lore:
+        - " &7Tên hiện tại: %displayname%"
+        - ""
+        - " &e👉 Click Chuột Trái để nhập tên mới qua chat."
+        - " &7(Hỗ trợ cả mã màu thường & và mã màu HEX)"
+    reset:
+      slot: 20
+      material: "MINECRAFT:CLOCK"
+      name: "&#FFFF55&lCấu Hình Cơ Chế Reset"
+      lore:
+        - " &7- Bộ đếm thời gian: %reset_time_status%"
+        - " &7- Kiểm tra phần trăm: %reset_percent_status%"
+        - ""
+        - " &e👉 Click để mở Menu thiết lập chế độ nạp quặng."
+    hologram:
+      slot: 21
+      material: "MINECRAFT:ARMOR_STAND"
+      name: "&#FFFF55&lQuản Lý Hologram Hiển Thị (3D)"
+      lore:
+        - " &7Tùy biến nội dung văn bản chữ,"
+        - " &7độ dốc, khoảng cách nhìn, khối đại diện,"
+        - " &7vị trí offset và hiệu ứng đổ bóng đen."
+        - ""
+        - " &e👉 Click để mở Menu tùy biến Hologram."
+    blocks:
+      slot: 23
+      material: "MINECRAFT:DIAMOND_ORE"
+      name: "&#FFFF55&lKho Cấu Hình Khối Quặng Spawn"
+      lore:
+        - " &7Mở kho chứa công cụ kéo thả để thêm"
+        - " &7các loại block quặng mới vào danh sách"
+        - " &7và phân bổ tỷ lệ phần trăm xuất hiện."
+        - ""
+        - " &e👉 Click để mở bảng đăng ký block."
+    info:
+      slot: 24
+      material: "MINECRAFT:COMPASS"
+      name: "&#55FF55&lTHÔNG TIN TỔNG QUAN ZONE"
+      lore:
+        - "&8&m---------------------------------------"
+        - " &7• Mã định danh (ID): &f%id%"
+        - " &7• Tên hiển thị: %displayname%"
+        - " &7• Thời gian nạp (Reset): &f%reset_time_status%"
+        - " &7• Ngưỡng nạp (%): &f%reset_percent_status%"
+        - " &7• Tọa độ góc 1: &b%pos1%"
+        - " &7• Tọa độ góc 2: &b%pos2%"
+        - "   &8(Xem trực quan thời gian thực tại đây)"
+        - "&8&m---------------------------------------"
+        - " &a⚡ NHẤP CHUỘT ĐỂ DỊCH CHUYỂN ĐẾN TÂM ZONE"
+        - "&8&m---------------------------------------"
+    remove:
+      slot: 25
+      material: "MINECRAFT:LAVA_BUCKET"
+      name: "&#FF5555&lXÓA VĨNH VIỄN ZONE"
+      lore:
+        - " &7Hành động này sẽ xóa hoàn toàn:"
+        - " &7• Khối block cấu trúc bên trong mỏ."
+        - " &7• Thực thể chữ Hologram hiển thị."
+        - ""
+        - " &4&l👉 Click để thực thi xóa vĩnh viễn mỏ."
+
+# ---------------------------------------------------------------------------------------------------
+# MENU 3: MENU THIẾT LẬP ĐIỀU KIỆN TÁI TẠO MỎ (RESET MENU)
+# ---------------------------------------------------------------------------------------------------
+reset-edit:
+  title: "&#4E729E&lĐiều chỉnh chức năng Reset"
+  size: 54
+  return-item:
+    slot: 49
+    material: "MINECRAFT:BARRIER"
+    name: "&#FF5555&l⬅ QUAY LẠI MENU SỬA"
+    lore: ["&7Nhấp để lùi về bảng quản lý Zone."]
+  items:
+    reset-time:
+      slot: 20
+      material: "MINECRAFT:CLOCK"
+      name: "&#FFFF55&lReset theo thời gian (By Time)"
+      lore:
+        - " &7Tự động tái tạo lại mỏ quặng sau một"
+        - " &7khoảng thời gian cố định lặp tuần hoàn."
+        - ""
+        - " &a⚡ CHUỘT TRÁI: &fBật / Tắt chế độ"
+        - " &b⚡ CHUỘT PHẢI: &fNhập số giây chu kỳ qua chat"
+    reset-percent:
+      slot: 24
+      material: "MINECRAFT:REDSTONE_TORCH"
+      name: "&#FFFF55&lReset theo phần trăm (By Percent)"
+      lore:
+        - " &7Tự động quét và tái tạo mỏ khi tổng"
+        - " &7số khối còn lại chạm ngưỡng theo giá trị (%)."
+        - ""
+        - " &a⚡ CHUỘT TRÁI: &fBật / Tắt chế độ"
+        - " &b⚡ CHUỘT PHẢI: &fNhập phần trăm kích hoạt (1-100)"
+
+# ---------------------------------------------------------------------------------------------------
+# MENU 4: KHO KÉO THẢ VÀ THIẾT LẬP BLOCK QUẶNG (BLOCKS MANAGER)
+# ---------------------------------------------------------------------------------------------------
+block-edit:
+  title: "&#4E729E&lMenu Thêm Quặng"
+  size: 54
+  return-item:
+    slot: 49
+    material: "MINECRAFT:BARRIER"
+    name: "&#FF5555&l⬅ QUAY LẠI MENU SỬA"
+    lore: ["&7Nhấp để lùi về bảng quản lý Zone."]
+  hopper-slot:
+    slot: 4
+    material: "MINECRAFT:HOPPER"
+    name: "&a&l[ THÊM BLOCK BẠN MUỐN VÀO MENU ]"
+    lore:
+      - " &7Shift + Chuột trái vào block bạn muốn thêm"
+      - " &7từ túi đồ của bạn vào menu để hoàn thành."
+  item-format:
+    name: "&e&lKhối: &f%material%"
+    lore:
+      - " &7• Tỷ lệ xuất hiện: &b%percent%%"
+      - " &7• Tổng tỷ lệ tối đa: &8100%"
+      - ""
+      - " &a⚡ Chuột Trái: &fNhập số tỷ lệ phần trăm qua chat"
+      - " &c⚡ Chuột Phải: &fXóa vĩnh viễn khối này khỏi mỏ"
+
+
+# ---------------------------------------------------------------------------------------------------
+# MENU 5: HOLOGRAPHIC DISPLAY
+# ---------------------------------------------------------------------------------------------------
+hologram-edit:
+  title: "&#4E729E&lQuản Lý Hologram: %displayname%"
+  size: 54
+  return-item:
+    slot: 49
+    material: "MINECRAFT:BARRIER"
+    name: "&#FF5555&l⬅ QUAY LẠI MENU SỬA"
+    lore: ["&7Nhấp để lùi về bảng quản lý Zone."]
+
+  text-items:
+    content:
+      slot: 10
+      material: "MINECRAFT:WRITABLE_BOOK"
+      name: "&b&lSửa Văn Bản Chữ (Text)"
+      lore: ["&7Bấm vào đây để nhập chuỗi ký tự hiển thị qua chat.", "&7Sử dụng ký tự &e\\n &7để thực hiện xuống dòng."]
+    distance:
+      slot: 11
+      material: "MINECRAFT:SPYGLASS"
+      name: "&b&lKhoảng Cách Nhìn Thấy Chữ"
+      lore: ["&7Tầm xa tối đa mà mắt người chơi", "&7có thể nhìn thấy tiêu đề chữ 3D.", "", "&e👉 Click để nhập số ô block qua chat."]
+    scale:
+      slot: 12
+      material: "MINECRAFT:SUGAR"
+      name: "&b&lĐộ Phóng Đại Chữ (Scale)"
+      lore: ["&7Chỉnh sửa kích cỡ phông chữ lớn hay nhỏ.", "", "&e👉 Click để nhập tỷ lệ (Ví dụ: 1.0, 1.5) qua chat."]
+    alignment:
+      slot: 13
+      material: "MINECRAFT:GLOW_ITEM_FRAME"
+      name: "&b&lCăn Lề Văn Bản (Alignment)"
+      lore: ["&7Chuyển đổi kiểu sắp hàng các dòng văn bản.", "", "&d⚡ Click để xoay vòng: LEFT ➔ CENTER ➔ RIGHT"]
+    background:
+      slot: 14
+      material: "MINECRAFT:PAINTING"
+      name: "&b&lMàu Nền Phông Chữ (Background)"
+      lore: ["&7Mở bảng Palette chọn màu nền hộp chữ", "&7để tăng độ tương phản hiển thị.", "", "&e👉 Click để mở bảng chọn màu sắc."]
+    billboard:
+      slot: 15
+      material: "MINECRAFT:OAK_SIGN"
+      name: "&b&lChế Độ Xoay Billboard"
+      lore: ["&7Quy định cách hộp chữ tự động xoay hướng", "&7bám đuổi theo góc nhìn camera người chơi.", "", "&d⚡ Click để đổi: CENTER / HORIZONTAL / VERTICAL / FIXED"]
+    offset:
+      slot: 16
+      material: "MINECRAFT:COMPASS"
+      name: "&b&lĐộ Cao Trục Y Chữ (Offset)"
+      lore: ["&7Khoảng cách độ cao tính từ đỉnh cao nhất", "&7của mỏ khai thác lên vị trí chữ.", "", "&e👉 Click để nhập khoảng cách cao qua chat."]
+    yaw-pitch:
+      slot: 19
+      material: "MINECRAFT:FEATHER"
+      name: "&b&lGóc Xoay Yaw & Độ Dốc Pitch Chữ"
+      lore:
+        - " &7Định vị góc nghiêng cố định (Nếu để Billboard FIXED)"
+        - ""
+        - " &a⚡ Click Trái: &f+1° &e| &cClick Phải: &f-1°"
+        - " &2⚡ Shift + Trái: &f+10° &e| &4Shift + Phải: &f-10°"
+    shadow:
+      slot: 20
+      material: "MINECRAFT:INK_SAC"
+      name: "&b&lHiệu Ứng Đổ Bóng Văn Bản"
+      lore: ["&7Bật lớp bóng mờ màu đen phía sau nét chữ", "&7giúp hiển thị rõ ràng vào ban ngày.", "", "&e👉 Click để đảo trạng thái BẬT/TẮT."]
+
+  material-items:
+    type:
+      slot: 28
+      material: "MINECRAFT:DIAMOND"
+      name: "&5&lSửa Vật Thể Khối Khai Thác"
+      lore: ["&7Thay đổi loại block biểu tượng bay lơ lửng.", "", "&e👉 Click để nhập ID Block chuẩn qua chat."]
+    scale:
+      slot: 29
+      material: "MINECRAFT:AMETHYST_SHARD"
+      name: "&5&lĐộ Phóng Đại Khối Mô Hình"
+      lore: ["&7Chỉnh sửa kích cỡ khối 3D lớn hay nhỏ.", "", "&e👉 Click để nhập độ lớn (Ví dụ: 0.5, 1.2) qua chat."]
+    distance:
+      slot: 30
+      material: "MINECRAFT:SPYGLASS"
+      name: "&5&lKhoảng Cách Nhìn Thấy Khối"
+      lore: ["&7Tầm xa tối đa có thể nhìn thấy khối 3D lơ lửng.", "", "&e👉 Click để nhập khoảng cách qua chat."]
+    billboard:
+      slot: 31
+      material: "MINECRAFT:OAK_SIGN"
+      name: "&5&lChế Độ Xoay Khối"
+      lore: ["&7Quy định cách khối tự động xoay theo người chơi.", "", "&d⚡ Click để xoay vòng các chế độ nhìn."]
+    yaw-pitch:
+      slot: 32
+      material: "MINECRAFT:FEATHER"
+      name: "&5&lGóc Xoay Yaw & Độ Dốc Pitch Khối"
+      lore:
+        - " &a⚡ Click Trái: &f+1° &e| &cClick Phải: &f-1°"
+        - " &2⚡ Shift + Trái: &f+10° &e| &4Shift + Phải: &f-10°"
+    offset:
+      slot: 33
+      material: "MINECRAFT:COMPASS"
+      name: "&5&lĐộ Cao Khối So Với Chữ"
+      lore: ["&7Khoảng cách chiều cao tính từ tâm văn bản chữ", "&7đến khối vật phẩm đại diện phía trên.", "", "&e👉 Click để nhập độ lệch qua chat."]

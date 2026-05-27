@@ -1,0 +1,13 @@
+name: RoyMineZone
+version: 1.0.0
+main: com.orenai.royminezone.RoyMineZone
+api-version: 1.19
+author: OreNai
+description: Plugin quan ly vung spawn quang cho member dao.
+softdepend:
+  - FastAsyncWorldEdit
+commands:
+  rmz:
+    description: Lenh chinh cua RoyMineZone
+    aliases: [mine]
+    permission: royminezone.admin

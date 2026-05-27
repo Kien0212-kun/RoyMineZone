@@ -1,0 +1,2 @@
+# Lưu trữ trạng thái tạm thời của người chơi (Tự động xóa sạch khi tắt máy chủ)
+players: {}
