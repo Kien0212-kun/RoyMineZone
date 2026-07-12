@@ -6,6 +6,7 @@ author: OreNai
 description: Plugin quan ly vung spawn quang cho member dao.
 softdepend:
   - FastAsyncWorldEdit
+  - WorldGuard
 commands:
   rmz:
     description: Lenh chinh cua RoyMineZone

@@ -62,3 +62,29 @@ default-material-hologram:
   yaw: 0.0
   pitch: 0.0
   offset: 4.5
+
+# ===================================================================================================
+#                                 CẤU HÌNH VÙNG FARMLAND CỦA CÂY TRỒNG
+# ===================================================================================================
+farmland:
+  blocks:
+    WHEAT:
+      age:
+        from: 7
+        to: 0
+      grow-interval-seconds: 10
+    CARROT:
+      age:
+        from: 7
+        to: 0
+      grow-interval-seconds: 10
+    POTATO:
+      age:
+        from: 7
+        to: 0
+      grow-interval-seconds: 10
+    BEETROOT:
+      age:
+        from: 3
+        to: 0
+      grow-interval-seconds: 10

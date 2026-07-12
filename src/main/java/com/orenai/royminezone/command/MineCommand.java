@@ -18,6 +18,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -51,8 +52,19 @@ public class MineCommand implements CommandExecutor, TabCompleter {
         }
 
         if (sub.equalsIgnoreCase("remove")) {
-            if (args.length < 2) { sender.sendMessage("§cCách dùng: /rmz remove <id>"); return true; }
+            if (args.length < 2) { sender.sendMessage("§cCách dùng: /rmz remove <id> hoặc /rmz remove farmland <id>"); return true; }
             String id = args[1].toLowerCase();
+            if (id.equalsIgnoreCase("farmland")) {
+                if (args.length < 3) { sender.sendMessage("§cCách dùng: /rmz remove farmland <id>"); return true; }
+                String farmId = args[2].toLowerCase();
+                if (plugin.getFarmlandManager().getFarmlandZone(farmId) == null) {
+                    sender.sendMessage("§cKhông tìm thấy Farmland Zone '" + farmId + "'.");
+                    return true;
+                }
+                plugin.getFarmlandManager().removeFarmlandZone(farmId);
+                sender.sendMessage("§aĐã xóa thành công Farmland Zone '" + farmId + "'.");
+                return true;
+            }
             if (plugin.getZoneManager().getZone(id) == null) {
                 sender.sendMessage(plugin.getMessageManager().getMessage("zone-not-found").replace("%id%", id));
                 return true;
@@ -93,8 +105,23 @@ public class MineCommand implements CommandExecutor, TabCompleter {
                 break;
 
             case "create":
-                if (args.length < 2) { player.sendMessage("§cCách dùng: /rmz create <id>"); return true; }
+                if (args.length < 2) { player.sendMessage("§cCách dùng: /rmz create <id> hoặc /rmz create farmland <id>"); return true; }
                 String newId = args[1].toLowerCase();
+                if (newId.equalsIgnoreCase("farmland")) {
+                    if (args.length < 3) { player.sendMessage("§cCách dùng: /rmz create farmland <id>"); return true; }
+                    String farmId = args[2].toLowerCase();
+                    if (plugin.getZoneManager().getZone(farmId) != null || plugin.getFarmlandManager().getFarmlandZone(farmId) != null) {
+                        player.sendMessage("§cID zone '" + farmId + "' đã tồn tại.");
+                        return true;
+                    }
+                    DataManager.PlayerSession session = plugin.getDataManager().getSession(player);
+                    if (session.pos1 == null || session.pos2 == null || !session.pos1.getWorld().equals(session.pos2.getWorld())) {
+                        player.sendMessage(plugin.getMessageManager().getMessage("invalid-selection"));
+                        return true;
+                    }
+                    plugin.getFarmlandManager().createFarmlandZone(farmId, session.pos1, session.pos2, player);
+                    break;
+                }
                 if (plugin.getZoneManager().getZone(newId) != null) {
                     player.sendMessage(plugin.getMessageManager().getMessage("zone-exists").replace("%id%", newId));
                     return true;
@@ -143,6 +170,27 @@ public class MineCommand implements CommandExecutor, TabCompleter {
                 }
                 plugin.getResetManager().triggerReset(rZone);
                 break;
+
+            case "save":
+                if (args.length < 2) { player.sendMessage("§cCách dùng: /rmz save farmland [id]"); return true; }
+                String saveType = args[1].toLowerCase();
+                if (saveType.equalsIgnoreCase("farmland")) {
+                    if (args.length >= 3) {
+                        String farmId = args[2].toLowerCase();
+                        plugin.getFarmlandManager().saveFarmlandZone(farmId, player);
+                    } else {
+                        com.orenai.royminezone.manager.FarmlandManager.FarmlandZone locZone =
+                                plugin.getFarmlandManager().getFarmlandZoneAt(player.getLocation());
+                        if (locZone != null) {
+                            plugin.getFarmlandManager().saveFarmlandZone(locZone.id, player);
+                        } else {
+                            player.sendMessage("§cBạn không đứng trong Farmland Zone nào. Hãy nhập ID: /rmz save farmland <id>");
+                        }
+                    }
+                } else {
+                    player.sendMessage("§cCách dùng: /rmz save farmland [id]");
+                }
+                break;
         }
         return true;
     }
@@ -150,12 +198,42 @@ public class MineCommand implements CommandExecutor, TabCompleter {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
-            return Arrays.asList("info", "reload", "wand", "create", "edit", "list", "teleport", "reset", "remove").stream()
-                    .filter(s -> s.startsWith(args[0].toLowerCase())).collect(Collectors.toList());
+            return Arrays.asList("info", "reload", "wand", "create", "edit", "list", "teleport", "reset", "remove", "save").stream()
+                    .filter(s -> s.startsWith(args[0].toLowerCase())).collect(java.util.stream.Collectors.toList());
         }
-        if (args.length == 2 && Arrays.asList("edit", "teleport", "reset", "create", "remove").contains(args[0].toLowerCase())) {
-            return plugin.getZoneManager().getLoadedZones().keySet().stream()
-                    .filter(s -> s.startsWith(args[1].toLowerCase())).collect(Collectors.toList());
+        if (args.length == 2) {
+            String sub = args[0].toLowerCase();
+            if (sub.equals("create")) {
+                List<String> list = new ArrayList<>();
+                list.add("farmland");
+                list.addAll(plugin.getZoneManager().getLoadedZones().keySet());
+                return list.stream().filter(s -> s.startsWith(args[1].toLowerCase())).collect(java.util.stream.Collectors.toList());
+            }
+            if (sub.equals("remove")) {
+                List<String> list = new ArrayList<>();
+                list.add("farmland");
+                list.addAll(plugin.getZoneManager().getLoadedZones().keySet());
+                return list.stream().filter(s -> s.startsWith(args[1].toLowerCase())).collect(java.util.stream.Collectors.toList());
+            }
+            if (sub.equals("save")) {
+                return Collections.singletonList("farmland");
+            }
+            if (Arrays.asList("edit", "teleport", "reset").contains(sub)) {
+                return plugin.getZoneManager().getLoadedZones().keySet().stream()
+                        .filter(s -> s.startsWith(args[1].toLowerCase())).collect(java.util.stream.Collectors.toList());
+            }
+        }
+        if (args.length == 3) {
+            String sub = args[0].toLowerCase();
+            String type = args[1].toLowerCase();
+            if (sub.equals("remove") && type.equals("farmland")) {
+                return plugin.getFarmlandManager().getFarmlandZones().keySet().stream()
+                        .filter(s -> s.startsWith(args[2].toLowerCase())).collect(java.util.stream.Collectors.toList());
+            }
+            if (sub.equals("save") && type.equals("farmland")) {
+                return plugin.getFarmlandManager().getFarmlandZones().keySet().stream()
+                        .filter(s -> s.startsWith(args[2].toLowerCase())).collect(java.util.stream.Collectors.toList());
+            }
         }
         return new ArrayList<>();
     }

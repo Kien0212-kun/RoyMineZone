@@ -17,6 +17,7 @@ public final class RoyMineZone extends JavaPlugin {
     private HologramManager hologramManager;
     private ResetManager resetManager;
     private DataManager dataManager;
+    private FarmlandManager farmlandManager;
 
     @Override
     public void onEnable() {
@@ -29,6 +30,7 @@ public final class RoyMineZone extends JavaPlugin {
         this.hologramManager = new HologramManager(this);
         this.zoneManager = new ZoneManager(this);
         this.resetManager = new ResetManager(this);
+        this.farmlandManager = new FarmlandManager(this);
 
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
         getServer().getPluginManager().registerEvents(new BlockListener(this), this);
@@ -47,6 +49,7 @@ public final class RoyMineZone extends JavaPlugin {
     @Override
     public void onDisable() {
         if (this.resetManager != null) this.resetManager.stopTasks();
+        if (this.farmlandManager != null) this.farmlandManager.cleanup();
 
         if (this.zoneManager != null && this.hologramManager != null) {
             for (ZoneManager.MineZone zone : this.zoneManager.getLoadedZones().values()) {
@@ -65,4 +68,5 @@ public final class RoyMineZone extends JavaPlugin {
     public HologramManager getHologramManager() { return hologramManager; }
     public ResetManager getResetManager() { return resetManager; }
     public DataManager getDataManager() { return dataManager; }
+    public FarmlandManager getFarmlandManager() { return farmlandManager; }
 }

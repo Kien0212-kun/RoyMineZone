@@ -272,4 +272,28 @@ public class PlayerListener implements Listener {
                     .replace("%pos2%", event.getClickedBlock().getX() + "," + event.getClickedBlock().getY() + "," + event.getClickedBlock().getZ()));
         }
     }
+
+    @EventHandler(priority = org.bukkit.event.EventPriority.HIGHEST)
+    public void onFarmlandCropInteract(PlayerInteractEvent event) {
+        if (plugin.getFarmlandManager() == null) return;
+        if (event.getClickedBlock() == null) return;
+
+        org.bukkit.block.Block block = event.getClickedBlock();
+
+        // Check if the clicked block is a crop in a farmland zone
+        com.orenai.royminezone.manager.FarmlandManager.FarmlandZone zone =
+                plugin.getFarmlandManager().getFarmlandZoneAt(block.getLocation());
+        if (zone == null) return;
+
+        if (!zone.cropBlocks.containsKey(block.getLocation())) return;
+
+        if (!plugin.getFarmlandManager().isConfiguredCrop(block.getType())) return;
+
+        // If WorldGuard or another plugin cancelled the event, we uncancel it so players can interact (e.g. use bone meal)
+        if (event.isCancelled()) {
+            event.setCancelled(false);
+            event.setUseInteractedBlock(org.bukkit.event.Event.Result.ALLOW);
+            event.setUseItemInHand(org.bukkit.event.Event.Result.ALLOW);
+        }
+    }
 }
