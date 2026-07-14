@@ -204,8 +204,8 @@ public class FarmlandManager {
         int z2 = Math.max(pos1.getBlockZ(), pos2.getBlockZ());
 
         int volume = (x2 - x1 + 1) * (y2 - y1 + 1) * (z2 - z1 + 1);
-        if (volume > 250000) {
-            creator.sendMessage("§cVùng chọn quá lớn (" + volume + " blocks). Tối đa là 250,000 blocks để tránh lag.");
+        if (volume > 10000000) {
+            creator.sendMessage("§cVùng chọn quá lớn (" + volume + " blocks). Tối đa là 10,000,000 blocks để tránh lag.");
             return;
         }
 
@@ -370,6 +370,9 @@ public class FarmlandManager {
 
                 // Play satisfying effect and sound
                 block.getWorld().playEffect(block.getLocation(), org.bukkit.Effect.STEP_SOUND, mat);
+
+                // Set metadata to indicate a successful harvest
+                block.setMetadata("rmz_harvested", new org.bukkit.metadata.FixedMetadataValue(plugin, mat));
 
                 // Set to target age or air
                 if (config.toAge < 0) {
