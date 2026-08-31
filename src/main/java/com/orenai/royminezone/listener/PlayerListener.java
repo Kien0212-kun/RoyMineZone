@@ -120,9 +120,10 @@ public class PlayerListener implements Listener {
 
         switch (holder.getMenuType()) {
             case "LIST":
-                if (clicked.getItemMeta() != null && clicked.getItemMeta().getLocalizedName() != null) {
-                    String zId = clicked.getItemMeta().getLocalizedName();
-                    if (zId.isEmpty()) return;
+                if (clicked.hasItemMeta()) {
+                    org.bukkit.NamespacedKey zKey = new org.bukkit.NamespacedKey(plugin, "zone_id");
+                    String zId = clicked.getItemMeta().getPersistentDataContainer().get(zKey, org.bukkit.persistence.PersistentDataType.STRING);
+                    if (zId == null || zId.isEmpty()) return;
                     if (event.isLeftClick()) ZoneEditMenu.open(player, plugin, zId);
                     else if (event.isRightClick()) player.performCommand("rmz teleport " + zId);
                 }
@@ -208,8 +209,14 @@ public class PlayerListener implements Listener {
 
             case "BG_COLOR":
                 if (zone == null) return;
-                zone.holoBackground = clicked.getItemMeta().getLocalizedName();
-                rebuildHoloAndOpenMenu(zone, player);
+                if (clicked.hasItemMeta()) {
+                    org.bukkit.NamespacedKey bgKey = new org.bukkit.NamespacedKey(plugin, "bg_color_code");
+                    String colorCode = clicked.getItemMeta().getPersistentDataContainer().get(bgKey, org.bukkit.persistence.PersistentDataType.STRING);
+                    if (colorCode != null && !colorCode.isEmpty()) {
+                        zone.holoBackground = colorCode;
+                        rebuildHoloAndOpenMenu(zone, player);
+                    }
+                }
                 break;
         }
     }

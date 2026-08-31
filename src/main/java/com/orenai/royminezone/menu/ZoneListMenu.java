@@ -58,7 +58,7 @@ public class ZoneListMenu {
                 ));
             }
             meta.setLore(lore);
-            meta.setLocalizedName(zone.id);
+            meta.getPersistentDataContainer().set(new org.bukkit.NamespacedKey(plugin, "zone_id"), org.bukkit.persistence.PersistentDataType.STRING, zone.id);
             zoneItem.setItemMeta(meta);
 
             inv.setItem(slot, zoneItem);

@@ -43,6 +43,7 @@ public class ZoneManager {
 
         public int currentResetTimer = 600;
         public int initialBlockCount = 0;
+        public int remainingBlocks = 0;
         public final Set<UUID> playersInside = new HashSet<>();
     }
 
@@ -111,6 +112,7 @@ public class ZoneManager {
             }
 
             zone.initialBlockCount = calculateTotalVolume(zone.pos1, zone.pos2);
+            zone.remainingBlocks = zone.initialBlockCount;
             loadedZones.put(zone.id, zone);
 
             Material defMat = Material.matchMaterial(plugin.getConfigManager().getConfig().getString("default-block", "MINECRAFT:STONE"));
@@ -171,6 +173,7 @@ public class ZoneManager {
         zone.pos1 = p1;
         zone.pos2 = p2;
         zone.initialBlockCount = calculateTotalVolume(p1, p2);
+        zone.remainingBlocks = zone.initialBlockCount;
 
         List<String> defaultLines = plugin.getConfigManager().getConfig().getStringList("default-hologram.text");
         zone.holoText.addAll(defaultLines);

@@ -52,6 +52,9 @@ public class BlockListener implements Listener {
         for (ZoneManager.MineZone zone : plugin.getZoneManager().getLoadedZones().values()) {
             if (zone.pos1.getWorld().equals(event.getBlock().getWorld())) {
                 if (plugin.getZoneManager().isInside(event.getBlock().getLocation(), zone.pos1, zone.pos2)) {
+                    if (zone.remainingBlocks > 0) {
+                        zone.remainingBlocks--;
+                    }
                     plugin.getResetManager().checkPercentReset(zone);
                     break;
                 }

@@ -37,7 +37,7 @@ public class MineCommand implements CommandExecutor, TabCompleter {
         if (args.length == 0 || args[0].equalsIgnoreCase("info")) {
             sender.sendMessage("§b======= RoyMineZone =======");
             sender.sendMessage("§7Tác giả: §fOreNai | §7Phiên bản: §f1.0.0");
-            sender.sendMessage("§eLệnh: /rmz wand, create, edit, list, reload, reset, teleport, remove");
+            sender.sendMessage("§eLệnh: /rmz wand, create, edit, list, reload, reset, teleport, remove, save");
             return true;
         }
 
@@ -47,6 +47,11 @@ public class MineCommand implements CommandExecutor, TabCompleter {
             plugin.getConfigManager().reloadAll();
             plugin.getMessageManager().reload();
             plugin.getZoneManager().loadZones();
+            if (plugin.getFarmlandManager() != null) {
+                plugin.getFarmlandManager().loadCropConfigs();
+                plugin.getFarmlandManager().loadFarmlandZones();
+                plugin.getFarmlandManager().scanLoadedCrops();
+            }
             sender.sendMessage(plugin.getMessageManager().getMessage("reload-success"));
             return true;
         }

@@ -55,25 +55,15 @@ public class ResetManager {
 
     public void checkPercentReset(ZoneManager.MineZone zone) {
         if (!zone.resetPercentEnabled) return;
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
-            int currentBlocks = 0;
-            org.bukkit.World w = zone.pos1.getWorld();
-            for (int x = Math.min(zone.pos1.getBlockX(), zone.pos2.getBlockX()); x <= Math.max(zone.pos1.getBlockX(), zone.pos2.getBlockX()); x++) {
-                for (int y = Math.min(zone.pos1.getBlockY(), zone.pos2.getBlockY()); y <= Math.max(zone.pos1.getBlockY(), zone.pos2.getBlockY()); y++) {
-                    for (int z = Math.min(zone.pos1.getBlockZ(), zone.pos2.getBlockZ()); z <= Math.max(zone.pos1.getBlockZ(), zone.pos2.getBlockZ()); z++) {
-                        if (w.getBlockAt(x, y, z).getType() != Material.AIR) currentBlocks++;
-                    }
-                }
-            }
-            double currentPercent = zone.initialBlockCount == 0 ? 0.0 : ((double) currentBlocks / zone.initialBlockCount) * 100.0;
-            if (currentPercent <= zone.resetPercentTrigger) {
-                Bukkit.getScheduler().runTask(plugin, () -> triggerReset(zone));
-            }
-        });
+        double currentPercent = zone.initialBlockCount == 0 ? 0.0 : ((double) zone.remainingBlocks / zone.initialBlockCount) * 100.0;
+        if (currentPercent <= zone.resetPercentTrigger) {
+            triggerReset(zone);
+        }
     }
 
     public void triggerReset(ZoneManager.MineZone zone) {
         zone.currentResetTimer = zone.resetTimeSeconds;
+        zone.remainingBlocks = zone.initialBlockCount;
         String broadcastMsg = plugin.getMessageManager().getMessage("reset-broadcast").replace("%displayname%", zone.displayname);
 
         zone.pos1.getWorld().getPlayers().forEach(p -> {

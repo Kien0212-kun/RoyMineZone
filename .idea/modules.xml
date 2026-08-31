@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/RoyMineZone.iml" filepath="$PROJECT_DIR$/RoyMineZone.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/RoyMineZone.iml" filepath="$PROJECT_DIR$/.idea/RoyMineZone.iml" />
     </modules>
   </component>
 </project>

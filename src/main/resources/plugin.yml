@@ -1,7 +1,7 @@
 name: RoyMineZone
 version: 1.0.0
 main: com.orenai.royminezone.RoyMineZone
-api-version: 1.19
+api-version: '1.21'
 author: OreNai
 description: Plugin quan ly vung spawn quang cho member dao.
 softdepend:

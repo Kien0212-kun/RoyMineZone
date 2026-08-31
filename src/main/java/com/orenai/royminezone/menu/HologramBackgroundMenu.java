@@ -27,9 +27,11 @@ public class HologramBackgroundMenu {
     private static ItemStack createColorNode(Material mat, String code, String name) {
         ItemStack item = new ItemStack(mat);
         ItemMeta m = item.getItemMeta();
-        m.setDisplayName(name);
-        m.setLocalizedName(code);
-        item.setItemMeta(m);
+        if (m != null) {
+            m.setDisplayName(name);
+            m.getPersistentDataContainer().set(new org.bukkit.NamespacedKey(com.orenai.royminezone.RoyMineZone.getInstance(), "bg_color_code"), org.bukkit.persistence.PersistentDataType.STRING, code);
+            item.setItemMeta(m);
+        }
         return item;
     }
 }
